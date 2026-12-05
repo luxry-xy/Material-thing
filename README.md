@@ -14,6 +14,18 @@ A wooden desk organizer, 9.75 × 4 × 5 in., cut from 1/4 in. wood. It has lift-
 
 **47 pieces, all wood, nothing to 3D print.**
 
+## Versions
+
+| Version | What changed |
+|---|---|
+| V1 | The original box. Pens only. |
+| V2 | Notch rail plus removable mods (sticky notes, trays, phone, tools…) |
+| V3 | Lift-out pen sections, clip-on mods outside, tape stud |
+| V4 | Drawer story underneath. Tape stud removed. No 3D prints. |
+| **V4.1** | **Open pen sections with no dividers. Cut files. (final)** |
+
+Full details: [CHANGELOG.md](CHANGELOG.md)
+
 ## More
 
 - [Website](https://luxry-xy.github.io/material-thingy/): every design and mod, with pictures

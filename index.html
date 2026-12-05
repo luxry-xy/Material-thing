@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Material Thingy V4</title>
+<title>Material Thingy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -73,57 +73,67 @@ code{overflow-wrap:anywhere;font-size:.92em;background:var(--panel);padding:1px 
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<style>
+.tabs{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .row{display:flex;flex-wrap:wrap;gap:8px;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto}
+.tabs a{color:var(--ink);text-decoration:none;font:600 15px/1 Inter,sans-serif;padding:11px 16px;border-radius:10px;background:var(--panel);border:2px solid transparent}
+.tabs a:hover{border-color:var(--line)}
+.tabs a[aria-selected=true]{background:var(--pick);color:#fff}
+.tabs a small{font-weight:500;opacity:.8;margin-left:4px}
+.pane[hidden]{display:none}
+.vhead{background:var(--ply);background-image:repeating-linear-gradient(100deg,transparent 0 22px,rgba(120,80,30,.06) 22px 24px)}
+.vhead .ver{font:800 15px Archivo,sans-serif;color:var(--mute);margin-bottom:6px;letter-spacing:.04em}
+.chg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:20px}
+.chg div{background:var(--bg);border-radius:14px;padding:14px 18px}
+.chg h3{font-size:16px;margin-bottom:6px}
+.chg ul{margin:0;padding-left:1.1em}.chg li{margin:.3em 0}
+.add{color:#1f8a4c}.rem{color:#c0392b}.fix{color:var(--pick)}
+.next{display:inline-block;margin-top:18px;font-weight:600;color:var(--pick)}
+.dl{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.dl a{font-weight:600}
+.tl td:first-child{white-space:nowrap;font-weight:700}
+</style>
+
+<nav class="tabs" aria-label="Versions"><div class="row" role="tablist">
+  <a href="#final" role="tab">Final design</a>
+  <a href="#download" role="tab">Download</a>
+  <a href="#v1" role="tab">V1 <small>Original</small></a>
+  <a href="#v2" role="tab">V2 <small>Mods</small></a>
+  <a href="#v3" role="tab">V3 <small>Sections + clip-ons</small></a>
+  <a href="#v4" role="tab">V4 <small>Drawer story</small></a>
+  <a href="#v41" role="tab">V4.1 <small>Open sections</small></a>
+  <a href="#changes" role="tab">All changes</a>
+</div></nav>
+
+<!-- ================= FINAL ================= -->
+<main>
+<div class="pane" id="final" role="tabpanel">
 <header class="band hero">
   <div class="wrap hgrid">
     <div>
-      <h1>Material Thingy V4: a drawer story underneath, pens on top</h1>
-      <p class="lede">The 9.75 × 4 × 5.00 in. wooden box now stacks on a 2 in. drawer story, so it holds more without covering the tall pencils and markers. Inside, two open pen sections with no cross dividers lift out by their handles. Sticky notes and a tray clip onto the outside through the wall notches. The tape stud is gone.</p>
+      <h1>Material Thingy</h1>
+      <p class="lede">A 9.75 × 4 × 5.00 in. wooden desk organizer on a 2 in. drawer story. Two lift-out pen sections fill the inside, and sticky notes and a tray clip onto the outside. Every part is cut from 1/4 in. wood. Nothing is 3D printed.</p>
       <div class="chips">
         <span class="chip">Box 9.75 × 4 × 5 in.</span><span class="chip">+ 2 in. drawer story</span>
-        <span class="chip">0.25 in. stock</span>
-        
-        <span class="chip">Lift-out pen sections</span>
+        <span class="chip">1/4 in. wood</span><span class="chip">47 laser-cut parts</span>
       </div>
+      <p><a class="next" href="#download">Download the cut files →</a></p>
     </div>
-    <div class="shot"><img src="renders/FINAL_V4.png" alt="Rendered V4 organizer: wooden box on a drawer unit, blue marker section and red pen section inside, a yellow sticky-note deck and green tray clipped to the front" width="520" height="420"></div>
+    <div class="shot"><img src="renders/FINAL_V4.png" alt="Rendered final organizer: wooden box on a drawer unit, blue marker section and red pen section inside, a yellow sticky-note deck and green tray clipped to the front" width="520" height="420"></div>
   </div>
 </header>
-
-<section class="band" id="download">
+<section class="band">
   <div class="wrap">
-    <div class="famhead"><h2>Download</h2><p>47 pieces, all 1/4 in. wood, nothing to 3D print. Files are in millimetres.</p></div>
-    <ul class="dl">
-      <li><a href="download/Material_Thingy_V4_cut_files_mm.zip"><b>Everything (zip)</b></a>: laser-cut files, parts list and 3D model</li>
-      <li><a href="download/parts_list.csv">Parts list (CSV)</a>: every part, how many to cut, size</li>
-      <li><a href="download/cut_preview.svg">Cut preview</a>: all outlines on one page</li>
-      <li><a href="download/material_thingy_V4_FINAL_mm.step">3D model (STEP, mm)</a></li>
-      <li><a href="cad/organizer_v2.fs">Onshape FeatureScript generator</a></li>
-      <li><a href="https://github.com/luxry-xy/material-thingy">Source on GitHub</a> · <a href="https://github.com/luxry-xy/material-thingy/blob/main/docs/design-story.md">Design story: problems and fixes</a></li>
-    </ul>
-  </div>
-</section>
-<style>.dl{list-style:none;padding:0;margin:0;display:grid;gap:10px}.dl li{line-height:1.5}</style>
-
-<nav class="nav" aria-label="Sections"><div class="scroll">
-  <a href="#download">Download</a><a href="#v3final">V4 final</a><a href="#how">How it attaches</a><a href="#sections">Pen sections</a><a href="#csticky">Clip-on sticky</a><a href="#ctray">Clip-on trays</a><a href="#base">Base</a><a href="#sticky">Sticky notes</a><a href="#pens">Pens</a><a href="#tray">Tray</a><a href="#device">Phone</a><a href="#tools">Tools</a><a href="#layouts">V2 layouts</a><a href="#build">Build notes</a>
-</div></nav>
-
-<section class="band" id="v3final">
-  <div class="wrap">
-    <div class="famhead"><h2>V4 final: the box on a drawer story</h2><p>Tabs "V4 FINAL" and "V4 2nd story" in Onshape.</p></div>
+    <div class="famhead"><h2>What's in the final design</h2><p>Version 4.1. See the version tabs for how it got here.</p></div>
     <div class="lay">
-      <figure><img src="renders/FINAL_V4.png" alt="V4 final layout" width="520" height="420"><figcaption><b>V4 Final</b>: drawer story + box, two open pen sections inside (markers left, pens and pencils right), CS1 sticky deck and CT2 tray clipped on the front. 7.00 in. tall in all.</figcaption></figure>
-      <figure><img src="renders/STORY.png" alt="Drawer story on its own" width="520" height="420"><figcaption><b>2nd story</b>: 9.75 × 4 × 2 in. The 4 tabs on top drop into the box's floor slots. The drawer has 3 bays; one is 3.25 in. wide for 3×3 sticky pads.</figcaption></figure>
-    </div>
-    <div class="notes" style="margin-top:28px">
-      <div><h3>Why the 2nd story goes underneath</h3><p>Pencils and markers stand 2–3 in. above the rim. A level on top would cover them or stop you pulling them out. Underneath, it adds a full drawer of storage and leaves every pen reachable.</p></div>
-      <div><h3>How it stacks</h3><p>Each floor slot in the box is shared: the front half takes a pen section's key and the back half takes a drawer-story tab. The story's bottom has matching slots, so you can stack a second drawer story under the first.</p></div>
-      <div><h3>Open pen sections</h3><p>No cross dividers. Each section is one open bin, 4.1 × 3.0 in. inside, and the two butt together so there is no wasted gap. The handle is a bar across the top that stops 3 in. above the floor. Each section lifts out full and drops back in, with keys under its floor.</p></div>
-      <div><h3>All wood</h3><p>Every part is 0.25 in. wood with tab-and-slot joints, and nothing needs 3D printing. The drawer box itself is glued. If you want a drawer stop later, it is the one small part worth printing.</p></div>
+      <figure><img src="renders/FINAL_V4.png" alt="Final layout" width="520" height="420"><figcaption><b>Everything together</b>: drawer story, box, two open pen sections (markers left, pens and pencils right), CS1 sticky deck and CT2 tray clipped on the front. 7.00 in. tall in all.</figcaption></figure>
+      <figure><img src="renders/OPEN_SECTIONS.png" alt="Two open pen sections" width="520" height="420"><figcaption><b>Open pen sections</b>: two bins with no cross dividers, split exactly in half. Each one lifts out by its top handle bar.</figcaption></figure>
+      <figure><img src="renders/STORY.png" alt="Drawer story" width="520" height="420"><figcaption><b>Drawer story</b>: 9.75 × 4 × 2 in. Four tabs on top drop into the box's floor slots. The drawer has 3 bays; one is 3.25 in. wide for 3 × 3 sticky pads.</figcaption></figure>
+      <figure><img src="renders/CS1.png" alt="CS1 sticky-note clip-on" width="520" height="420"><figcaption><b>CS1 sticky-note clip-on</b>: the pad sits level with the box top so you can write in place.</figcaption></figure>
+      <figure><img src="renders/CT2.png" alt="CT2 tray clip-on" width="520" height="420"><figcaption><b>CT2 tray clip-on</b>: two 1.25 in. deep bays, sticks out 2 in.</figcaption></figure>
     </div>
   </div>
 </section>
-
 <section class="band fam" id="how">
   <div class="wrap how">
     <div>
@@ -163,32 +173,191 @@ code{overflow-wrap:anywhere;font-size:.92em;background:var(--panel);padding:1px 
   </div>
 </section>
 
-<div id="fams3"></div>
-<section class="band fam"><div class="wrap"><h2>Earlier V2 ideas: mods that hang inside</h2><p>These still fit base B4 and B6 and are all still in Onshape. In V3 the pens take most of the inside, so these are now the backup options.</p></div></section>
-<div id="fams"></div>
-
-<section class="band fam" id="layouts">
-  <div class="wrap">
-    <div class="famhead"><h2>Finished layouts</h2><p>Each is built from the B4 base and the picked mods. Every layout is its own Part Studio in Onshape.</p></div>
-    <div class="lay" id="lays"></div>
-  </div>
-</section>
-
-<section class="band fam" id="build">
+<section class="band fam">
   <div class="wrap">
     <div class="famhead"><h2>Build notes</h2></div>
     <div class="notes">
-      <div><h3>Height</h3><p>The box is 5.00 in. tall: 4.75 in. walls on a 0.25 in. bottom. With the drawer story underneath, the stack is 7.00 in. Clip-ons stay at or under the box top.</p></div>
-      <div><h3>Fit and kerf</h3><p>Notches, slots and tabs are drawn at exactly 0.25 in. A laser's kerf usually gives a snug slip fit. If you cut with a saw, or your sheet measures over 0.25 in., widen the notches and slots to 0.26–0.27 in.</p></div>
-      <div><h3>Glue-only parts</h3><p>Tilted parts (S3, P3, D2, D3, C2, CS2) and the L3 dowel have no tabs. Glue them to the end plates. Every other mod presses together with tabs.</p></div>
-      <div><h3>Changing a design</h3><p>Every V2 tab is driven by one feature, <b>Organizer V2</b>. Edit it and type any code: <code>B1–B5</code>, <code>S1–S5</code>, <code>P1–P5</code>, <code>T1–T5</code>, <code>D1–D5</code>, <code>C1–C5</code>, <code>L1–L5</code>, <code>LAYOUT_A–D</code>, V3 codes <code>B6</code>, <code>K1–K5</code>, <code>CS1–CS5</code>, <code>CT1–CT5</code>, <code>STORY</code>, <code>FINAL_V4</code>, or a gallery such as <code>GAL_K</code>.</p></div>
-      <div><h3>Footprint with clip-ons</h3><p>The box itself stays 9.75 × 4 × 5.00 in. Clip-ons add depth only while attached: CS1 adds 3.5 in., CT2 adds 2 in. and CS3 adds 1 in.</p></div>
+      <div><h3>Height</h3><p>The box is 5.00 in. tall: 4.75 in. walls on a 0.25 in. bottom. With the drawer story underneath, the stack is 7.00 in.</p></div>
+      <div><h3>Fit and kerf</h3><p>Slots and tabs are drawn at exactly 6.35 mm (1/4 in.). Real plywood is often 5.8–6.0 mm thick, so measure yours. If it's thin, glue the joints or ask for a kerf offset.</p></div>
+      <div><h3>Glued pieces</h3><p>The 4 locator tabs and 4 floor keys are small separate pieces glued into slots, so every part can be cut flat. The drawer box is glued too.</p></div>
+      <div><h3>Changing a design</h3><p>Every part is built by one Onshape FeatureScript feature. Type a design code (<code>FINAL_V4</code>, <code>CS1</code>, <code>K3</code> …) and it rebuilds. <a href="cad/organizer_v2.fs">Get the FeatureScript</a>.</p></div>
     </div>
-    <h3 style="margin-top:28px">New tabs in your Onshape document</h3>
-    <table class="stack"><thead><tr><th>Tab</th><th>What it holds</th></tr></thead><tbody id="tabs"></tbody></table>
-    <p class="foot" style="margin-top:18px">Renders come straight from Onshape. Colors only tell the mod families apart; in real life everything is the same 0.25 in. wood. Your existing tabs were not changed.</p>
   </div>
 </section>
+</div>
+
+<!-- ================= DOWNLOAD ================= -->
+<div class="pane" id="download" role="tabpanel" hidden>
+<section class="band vhead"><div class="wrap">
+  <h1>Download</h1>
+  <p class="lede">47 pieces, all 1/4 in. (6.35 mm) wood, nothing to 3D print. All files are in millimetres.</p>
+</div></section>
+<section class="band"><div class="wrap">
+  <ul class="dl">
+    <li><a href="download/Material_Thingy_V4_cut_files_mm.zip">Everything (zip)</a>: laser-cut files, parts list, cut preview and 3D model</li>
+    <li><a href="download/parts_list.csv">Parts list (CSV)</a>: every part, how many to cut, size in mm and inches</li>
+    <li><a href="https://github.com/luxry-xy/material-thingy/blob/main/download/CUT_LIST.md">Cut list</a>: the same list grouped by section, with notes before you cut</li>
+    <li><a href="https://github.com/luxry-xy/material-thingy/tree/main/download/dxf_mm">Laser-cut files (29 DXF, mm)</a>: each file name ends with how many to cut, e.g. <code>06_Locator_tab_x4.dxf</code></li>
+    <li><a href="download/cut_preview.svg">Cut preview</a>: all outlines on one page</li>
+    <li><a href="download/material_thingy_V4_FINAL_mm.step">3D model (STEP, mm)</a></li>
+    <li><a href="cad/organizer_v2.fs">Onshape FeatureScript</a>: builds every version and mod</li>
+    <li><a href="https://github.com/luxry-xy/material-thingy">Source on GitHub</a> · <a href="https://github.com/luxry-xy/material-thingy/blob/main/CHANGELOG.md">Changelog</a> · <a href="https://github.com/luxry-xy/material-thingy/blob/main/docs/design-story.md">Design story</a></li>
+  </ul>
+  <h3 style="margin-top:28px">How many of each</h3>
+  <table><thead><tr><th>Group</th><th class="n">Pieces</th></tr></thead><tbody>
+    <tr><td>Drawer story (under the box)</td><td class="n">15</td></tr>
+    <tr><td>Main box</td><td class="n">5</td></tr>
+    <tr><td>Marker section</td><td class="n">8</td></tr>
+    <tr><td>Pen/pencil section</td><td class="n">8</td></tr>
+    <tr><td>Sticky-note clip-on (CS1)</td><td class="n">4</td></tr>
+    <tr><td>Tray clip-on (CT2)</td><td class="n">7</td></tr>
+    <tr><th>Total</th><th class="n">47</th></tr>
+  </tbody></table>
+</div></section>
+</div>
+
+<!-- ================= V1 ================= -->
+<div class="pane" id="v1" role="tabpanel" hidden>
+<section class="band vhead"><div class="wrap hgrid">
+  <div>
+    <div class="ver">VERSION 1 · THE ORIGINAL</div>
+    <h1>A box that only held pens</h1>
+    <p class="lede">The first Material Thingy was a 9.75 × 4 × 5 in. box cut from 1/4 in. wood, with fixed glued-in dividers. The size fits the desk perfectly, so every later version keeps it.</p>
+  </div>
+  <div class="shot"><img src="renders/B1.png" alt="B1, a model of the original plain box" width="520" height="420"></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="chg">
+    <div><h3>What it had</h3><ul><li>9.75 × 4 × 5 in. box, butt joints</li><li>1/4 in. wood throughout</li><li>Fixed dividers for pens, pencils and markers</li></ul></div>
+    <div><h3 class="rem">Problems</h3><ul><li>Only held pens, pencils and markers</li><li>Nowhere for sticky notes, clips, a phone or tools</li><li>Glued dividers, so nothing could be rearranged</li></ul></div>
+    <div><h3>Kept in every version</h3><ul><li>Outside size 9.75 × 4 × 5.00 in.</li><li>1/4 in. (0.25 in.) wood</li></ul></div>
+  </div>
+  <p class="foot" style="margin-top:18px">The picture is B1, a model of the original box made for comparison in V2.</p>
+  <a class="next" href="#v2">Next: V2 →</a>
+</div></section>
+</div>
+
+<!-- ================= V2 ================= -->
+<div class="pane" id="v2" role="tabpanel" hidden>
+<section class="band vhead"><div class="wrap hgrid">
+  <div>
+    <div class="ver">VERSION 2 · SWAPPABLE MODS</div>
+    <h1>A notch rail and removable mods</h1>
+    <p class="lede">To hold more than pens, the box gets a row of notches along the top of each long wall. Separate "mods" hang between the notches and lift straight out. Five designs were made for each kind of mod and the best one picked.</p>
+  </div>
+  <div class="shot"><img src="renders/LAYOUT_A.png" alt="Layout A: S2 sticky deck and P5 pen mod in the B4 base" width="520" height="420"></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="chg">
+    <div><h3 class="add">Added</h3><ul><li>Notch rail: 10 notches per long wall, 1 in. apart</li><li>Floor slots under each notch so tall mods can't tip</li><li>7 mod types × 5 designs: sticky notes, pens, small-parts trays, phone stands, index cards, tools</li><li>4 finished layouts</li></ul></div>
+    <div><h3 class="rem">Removed</h3><ul><li>Fixed, glued-in dividers</li></ul></div>
+    <div><h3 class="fix">Picks</h3><ul><li>Base: B4 notch rail</li><li>Sticky S2 · Pens P5 · Tray T3</li><li>Phone D3 · Cards C4 · Tools L5</li></ul></div>
+  </div>
+</div></section>
+<div id="famsV2"></div>
+<section class="band fam"><div class="wrap">
+  <div class="famhead"><h2>Finished V2 layouts</h2><p>Each is the B4 base with two picked mods.</p></div>
+  <div class="lay" id="lays"></div>
+  <a class="next" href="#v3">Next: V3 →</a>
+</div></section>
+</div>
+
+<!-- ================= V3 ================= -->
+<div class="pane" id="v3" role="tabpanel" hidden>
+<section class="band vhead"><div class="wrap hgrid">
+  <div>
+    <div class="ver">VERSION 3 · SECTIONS + CLIP-ONS</div>
+    <h1>Lift-out sections, clip-ons and a tape stud</h1>
+    <p class="lede">Pens and markers take about 75% of the space, so the inside becomes whole sections that lift out and drop back in. Sticky notes and trays move to the outside, hanging from the notches on clips. A removable tape stud goes on the short side.</p>
+  </div>
+  <div class="shot"><img src="renders/FINAL_V3.png" alt="V3 final: two lift-out sections inside, sticky deck and tray clipped outside, tape on the short side" width="520" height="420"></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="chg">
+    <div><h3 class="add">Added</h3><ul><li>Lift-out sections K1–K5 with handles and floor keys</li><li>Clip-on sticky-note mods CS1–CS5</li><li>Clip-on tray mods CT1–CT5</li><li>Tape stud TP1–TP3 on the short wall</li><li>Base B6: B4 plus tape slots</li></ul></div>
+    <div><h3 class="fix">Changed</h3><ul><li>Height locked at exactly 5.00 in.</li><li>Pens and markers now get about 75% of the inside</li><li>Sticky notes and trays moved outside the box</li></ul></div>
+    <div><h3 class="fix">Picks</h3><ul><li>Sections: K3 (grid) + K2 (rows)</li><li>Sticky clip-on: CS1</li><li>Tray clip-on: CT2</li><li>Tape: TP2 adjustable, locking stud</li></ul></div>
+  </div>
+</div></section>
+<div id="famsV3"></div>
+<section class="band fam"><div class="wrap">
+  <div class="famhead"><h2>V3 finished builds</h2></div>
+  <div class="lay">
+    <figure><img src="renders/FINAL_V3.png" alt="V3 final A" width="520" height="420" loading="lazy"><figcaption><b>V3 Final</b>: B6 base, K3 grid + K2 rows, CS1 sticky deck and CT2 tray, TP2 tape stud.</figcaption></figure>
+    <figure><img src="renders/FINAL_V3B.png" alt="V3 final B" width="520" height="420" loading="lazy"><figcaption><b>V3 Final B</b>: K3 + K5 stepped section, slim CS3 pocket, tray on the back, TP2 tape stud.</figcaption></figure>
+  </div>
+  <a class="next" href="#v4">Next: V4 →</a>
+</div></section>
+</div>
+
+<!-- ================= V4 ================= -->
+<div class="pane" id="v4" role="tabpanel" hidden>
+<section class="band vhead"><div class="wrap hgrid">
+  <div>
+    <div class="ver">VERSION 4 · DRAWER STORY</div>
+    <h1>A second story, underneath</h1>
+    <p class="lede">To fit more, a 2 in. drawer unit goes under the box. A level on top would cover the pencils and markers, which stand 2–3 in. above the rim. The tape roller is gone, and nothing needs 3D printing.</p>
+  </div>
+  <div class="shot"><img src="renders/STORY.png" alt="The drawer story on its own" width="520" height="420"></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="chg">
+    <div><h3 class="add">Added</h3><ul><li>2 in. drawer story under the box (stack is 7.00 in.)</li><li>Drawer with 3 bays, one 3.25 in. wide for 3 × 3 sticky pads</li><li>4 locator tabs that drop into the box's floor slots</li><li>Matching slots underneath, so another story can stack below</li></ul></div>
+    <div><h3 class="rem">Removed</h3><ul><li>Tape stud TP1–TP3 (more trouble than it was worth)</li><li>Base B6 tape slots, so the base goes back to B4</li></ul></div>
+    <div><h3 class="fix">Changed</h3><ul><li>Base stays wood. No 3D prints anywhere.</li><li>Each floor slot is shared: the front half takes a section key, the back half a story tab</li></ul></div>
+  </div>
+  <div class="notes" style="margin-top:28px">
+    <div><h3>Why underneath?</h3><p>Pencils and markers stick up out of the box. A level on top would cover them or stop you pulling them out. Underneath, it adds a whole drawer and every pen stays reachable.</p></div>
+    <div><h3>Why no 3D prints?</h3><p>Prints were allowed only when necessary. Tab-and-slot wood joints did every job, so none were needed. A drawer stop is the only part that might ever be worth printing.</p></div>
+  </div>
+  <a class="next" href="#v41">Next: V4.1 →</a>
+</div></section>
+</div>
+
+<!-- ================= V4.1 ================= -->
+<div class="pane" id="v41" role="tabpanel" hidden>
+<section class="band vhead"><div class="wrap hgrid">
+  <div>
+    <div class="ver">VERSION 4.1 · OPEN SECTIONS (FINAL)</div>
+    <h1>More room for lots of pens</h1>
+    <p class="lede">Cross dividers were eating space that pens and pencils need. The sections become two open bins that split the box in half with no gap. The index-card mods go too, since there's already a card holder. Then every part is made flat so it can be laser-cut.</p>
+  </div>
+  <div class="shot"><img src="renders/FINAL_V4.png" alt="V4.1 final build" width="520" height="420"></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="chg">
+    <div><h3 class="add">Added</h3><ul><li>Open marker section (left) and pen/pencil section (right)</li><li>Handle bar across the top that stops 3 in. above the floor</li><li>Cut files: 29 DXFs in mm, a parts list and a STEP model</li></ul></div>
+    <div><h3 class="rem">Removed</h3><ul><li>Cross dividers inside the sections</li><li>The 0.75 in. gap between sections</li><li>Index-card mods C1–C5 and layout D</li></ul></div>
+    <div><h3 class="fix">Fixed for cutting</h3><ul><li>Locator tabs and floor keys stuck out of the board, so they couldn't be cut flat. They're now small pieces glued into slots.</li><li>Story top and bottom became identical: one file cuts both</li><li>STEP model converted from metres to mm</li></ul></div>
+  </div>
+</div></section>
+<section class="band fam"><div class="wrap">
+  <div class="lay">
+    <figure><img src="renders/OPEN_SECTIONS.png" alt="Open sections" width="520" height="420" loading="lazy"><figcaption><b>Open sections</b>: each is one 4.1 × 3 in. bin, about 10% longer than K2 or K3. Keys under the floor keep it in place.</figcaption></figure>
+    <figure><img src="renders/K3.png" alt="K3 grid section, the V3 pick" width="520" height="420" loading="lazy"><figcaption><b>Before (V3, K3)</b>: two cross dividers made 6 cells, but each cell held fewer pens.</figcaption></figure>
+    <figure><img src="download/cut_preview.svg" alt="All 29 cut outlines" width="520" height="420" loading="lazy" style="object-fit:contain"><figcaption><b>Cut-ready</b>: all 29 unique outlines. <a href="#download">Download them</a>.</figcaption></figure>
+  </div>
+  <a class="next" href="#changes">See every change in one list →</a>
+</div></section>
+</div>
+
+<!-- ================= ALL CHANGES ================= -->
+<div class="pane" id="changes" role="tabpanel" hidden>
+<section class="band vhead"><div class="wrap">
+  <h1>All changes</h1>
+  <p class="lede">Every version, what changed and why. The same list is in <a href="https://github.com/luxry-xy/material-thingy/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p>
+</div></section>
+<section class="band"><div class="wrap">
+  <table class="tl stack"><thead><tr><th>Version</th><th>Problem</th><th>What changed</th></tr></thead><tbody>
+    <tr><td><a href="#v1">V1</a></td><td>—</td><td>The original 9.75 × 4 × 5 in. box with glued dividers. Holds pens, pencils and markers only.</td></tr>
+    <tr><td><a href="#v2">V2</a></td><td>Only held pens. Nothing could be rearranged.</td><td>Notch rail base (B4) and floor slots. Seven kinds of removable mods, 5 designs each, with a pick for each kind. 4 finished layouts.</td></tr>
+    <tr><td><a href="#v3">V3</a></td><td>Pens take about 75% of the space. Whole sections should come out. Sticky notes and trays crowd the inside.</td><td>Lift-out sections K1–K5. Clip-on sticky (CS1–CS5) and tray (CT1–CT5) mods that hang outside. Tape stud TP1–TP3 with base B6. Height locked at 5.00 in.</td></tr>
+    <tr><td><a href="#v4">V4</a></td><td>Wanted more storage. The tape roller was too complicated. Print only when necessary.</td><td>2 in. drawer story underneath with locator tabs. Tape stud and B6 removed. All wood, no prints.</td></tr>
+    <tr><td><a href="#v41">V4.1</a></td><td>Cross dividers waste pen space. Card mods aren't needed. Some parts couldn't be laser-cut.</td><td>Two open sections with no gap between them. Card mods removed. Tabs and keys made into glued pieces. Cut files exported in mm.</td></tr>
+  </tbody></table>
+</div></section>
+</div>
+</main>
 
 <script>
 {
@@ -252,22 +421,51 @@ const F=[
   ['L4','Glue-stick cups','4','4 × 1 in. holes. Sticks rest on a floor 1.75 in. up.','Sticks stay upright','Single purpose'],
   ['L5','Tool combo',1,'Ruler channel, scissor sheath and open bin.','Three jobs in one mod','6 parts']]}
 ];
+
+F.splice(4,0,{id:'cards',t:'Index-card mods (removed in V4.1)',s:'For 3 × 5 in. index cards. Dropped later because there is already a card holder.',why:'<b>Why C4 won:</b> removable index dividers let you sort cards by subject, and thumb scoops in the end plates make it easy to grab a card.',d:[
+  ['C1','Upright card file','','Cards stand on a floor 2.5 in. up.','Simple, 3 parts','No sorting'],
+  ['C2','Tilted card file','','Floor tilted 10° so cards lean back.','Easy to flip through','Glue-only'],
+  ['C3','Flush notepad deck','','Hanging deck for a 3 × 5 pad, level with the rim.','Write in place','Holds a pad, not loose cards'],
+  ['C4','Card sorter',1,'Card floor plus removable index dividers and thumb scoops.','Sort by subject','More parts'],
+  ['C5','Card file + pen strip','','Card file with a row of pen holes in front.','Cards and pens together','Fewer cards fit']]});
+const B6=['B6','Notch rail + tape slots','','B4 plus a 0.25 × 0.9 in. slot in each short wall for the tape stud.','Fits the tape stud','Removed in V4 with the tape stud'];
+F[0].d=F[0].d.filter(r=>r[0]!=='B6');
+F3.push({id:'tape',t:'Tape stud (removed in V4)',s:'Slides through a slot in the short wall, about 1.6 in. below the top.',why:'<b>Why TP2 won:</b> a drop-in pin locks it, and a keeper in one of 3 notches fits 1/2, 3/4 or 1 in. tape. Lift the pin and the whole stud comes out.',d:[
+  ['TP1','Plain fin peg','','A fin that pushes through the slot and holds by friction.','Simplest','Can work loose'],
+  ['TP2','Locked, adjustable stud',1,'Shoulder outside, pin inside, keeper sets the tape width.','Secure, fits 3 tape widths','4 small parts'],
+  ['TP3','Twin-roll stud','','A longer stud that holds two rolls.','Two tapes','Sticks out further']]});
+F3.push({id:'b6',t:'V3 base',s:'B4 with slots for the tape stud.',why:'<b>Used in V3 only.</b> V4 goes back to B4.',d:[[...B6.slice(0,2),1,...B6.slice(3)]]});
+F3[0].d=F3[0].d.filter(r=>r[0]!=='OPEN_SECTIONS');
+F3[0].why='<b>Why K3 + K2 won in V3:</b> K3 sorts markers by colour into 6 cells and K2 keeps pencils in neat rows, and both lift out by a handle. In V4.1 they were replaced by open sections with no dividers.';
+F3[0].d=F3[0].d.map(r=>['K2','K3'].includes(r[0])?[r[0],r[1],1,...r.slice(3)]:r);
+const units={S2:'4',P5:'3',T3:'4',D3:'4',C4:'6',L5:'4',CS1:'4',CT2:'4',K2:'3',K3:'4'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fam=f=>`<section class="band fam" id="${f.id}"><div class="wrap">
 <div class="famhead"><h2>${f.t}</h2><p>${f.s}</p></div>
-<div class="grid">${f.d.map(([c,n,u,desc,pro,con])=>{const best=u===1;const units=(f.id==='base'||f.id==='tape')?'':best?({S2:'4',P5:'3',T3:'4',D3:'4',C4:'6',L5:'4',OPEN_SECTIONS:'',CS1:'4',CT2:'4'}[c]||''):u;
+<div class="grid">${f.d.map(([c,n,u,desc,pro,con])=>{const best=u===1;const un=(['base','b6','tape','cards'].includes(f.id))?'':best?(units[c]||''):u;
 return `<article class="card${best?' best':''}">
-<img src="renders/${c}${f.side?'_side':''}.png" alt="Render of design ${c}, ${esc(n)}" loading="lazy" width="520" height="420">
-<div class="ct"><span class="code">${c==="OPEN_SECTIONS"?"V4":c}</span><h3>${esc(n)}</h3>${units?`<span class="units">${units} units</span>`:''}</div>
+<img src="renders/${c}.png" alt="Render of design ${c}, ${esc(n)}" loading="lazy" width="520" height="420">
+<div class="ct"><span class="code">${c}</span><h3>${esc(n)}</h3>${un?`<span class="units">${un} units</span>`:''}</div>
 ${best?'<span class="tag">Pick</span>':''}
 <p>${esc(desc)}</p><p class="pc"><b>+</b> ${esc(pro)}</p><p class="pc"><b>−</b> ${esc(con)}</p></article>`}).join('')}</div>
 <div class="why">${f.why}</div></div></section>`;
-document.getElementById('fams3').innerHTML=F3.map(fam).join('');
-document.getElementById('fams').innerHTML=F.map(fam).join('');
-const L=[['LAYOUT_A','Everyday desk','S2 sticky deck + P5 pens, 1 notch spare.'],['LAYOUT_B','Phone + supplies','T3 grid tray + D3 charging phone stand.'],['LAYOUT_C','Art and craft','L5 tool combo + P5 pens and markers.']];
+document.getElementById('famsV2').innerHTML=F.map(fam).join('');
+document.getElementById('famsV3').innerHTML=[F3[4],F3[0],F3[1],F3[2],F3[3]].map(fam).join('');
+const L=[['LAYOUT_A','Everyday desk','S2 sticky deck + P5 pens, 1 notch spare.'],['LAYOUT_B','Phone + supplies','T3 grid tray + D3 charging phone stand.'],['LAYOUT_C','Art and craft','L5 tool combo + P5 pens and markers.'],['LAYOUT_D','Study cards','C4 card sorter. Removed in V4.1.']];
 document.getElementById('lays').innerHTML=L.map(([c,n,d])=>`<figure><img src="renders/${c}.png" alt="Render of layout ${esc(n)}" loading="lazy" width="520" height="420"><figcaption><b>${esc(n)}</b>: ${esc(d)}</figcaption></figure>`).join('');
-const T=[['V4 FINAL - drawer story + pen sections + clip-ons','The recommended build'],['V4 2nd story - drawer unit','The drawer story on its own'],['V3 Lift-out sections - pens & markers (K1-K5)','Gallery'],['V3 Clip-ons - Sticky notes (CS1-CS5)','Gallery'],['V3 Clip-ons - Trays (CT1-CT5)','Gallery'],['V2 Generator','The FeatureScript that builds everything (the Organizer V2 feature)'],['V2 Base iterations (B1-B5)','All five base boxes side by side'],['V2 Mods - Sticky notes (S1-S5)','Gallery of the five sticky-note mods'],['V2 Mods - Pens & markers (P1-P5)','Gallery'],['V2 Mods - Small-parts tray (T1-T5)','Gallery'],['V2 Mods - Phone & devices (D1-D5)','Gallery'],['V2 Mods - Tools & tape (L1-L5)','Gallery'],['V2 FINAL Layout A–D','The four finished layouts, ready to cut']];
-document.getElementById('tabs').innerHTML=T.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
+
+// tabs
+const tabs=[...document.querySelectorAll('.tabs a')];
+const panes=[...document.querySelectorAll('.pane')];
+function show(){
+  let id=(location.hash||'#final').slice(1);
+  if(!panes.some(p=>p.id===id)){const el=document.getElementById(id);const host=el&&el.closest('.pane');id=host?host.id:'final';}
+  panes.forEach(p=>p.hidden=p.id!==id);
+  tabs.forEach(a=>a.setAttribute('aria-selected',a.getAttribute('href')==='#'+id));
+  const t=document.getElementById(location.hash.slice(1));
+  if(t&&!t.classList.contains('pane'))t.scrollIntoView();else window.scrollTo(0,0);
+}
+addEventListener('hashchange',show);show();
 }
 </script>
 </body>
