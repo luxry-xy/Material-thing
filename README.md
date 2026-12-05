@@ -16,18 +16,27 @@ A wooden desk organizer, 9.75 × 4 × 5 in., cut from 1/4 in. wood. It has lift-
 
 ## Versions
 
-| Version | What changed |
-|---|---|
-| V1 | The original box. Pens only. |
-| V2 | Notch rail plus removable mods (sticky notes, trays, phone, tools…) |
-| V3 | Lift-out pen sections, clip-on mods outside, tape stud |
-| V4 | Drawer story underneath. Tape stud removed. No 3D prints. |
-| **V4.1** | **Open pen sections with no dividers. Cut files. (final)** |
+| Version | What changed | Pieces to cut |
+|---|---|---|
+| V1 | The original box. Pens only. | 5 |
+| V2 | Notch rail plus removable mods (sticky notes, trays, phone, tools…) | 10–18 |
+| V3 | Lift-out pen sections, clip-on mods outside, tape stud | 32 |
+| V4 | Drawer story underneath. Tape stud removed. No 3D prints. | 21 |
+| **V4.1** | **Open pen sections with no dividers. Cut files. (final)** | **47** |
 
-Full details: [CHANGELOG.md](CHANGELOG.md)
+Every piece is wood. **Nothing is 3D printed in any version.** Piece counts for every single mod, and full details of each version, are in the [changelog](CHANGELOG.md).
+
+## Build your own
+
+**[Open the builder →](https://luxry-xy.github.io/material-thingy/#build)**
+
+- Pick a version, add or remove mods, and change the length, width, height and wood thickness.
+- The mods resize with the base, and a 3D view shows the design as you go.
+- **Download your design** gives you a zip of DXF cut files (mm) and a parts list.
 
 ## More
 
-- [Website](https://luxry-xy.github.io/material-thingy/): every design and mod, with pictures
+- [Website](https://luxry-xy.github.io/material-thingy/): every version in its own tab, plus the builder
+- [Builder source](builder/): `model.js` makes every part from the box size, and `app.js` runs the 3D view and the download
 - [Design story](docs/design-story.md): the problems and how each one was solved
 - [CAD generator](cad/organizer_v2.fs): Onshape FeatureScript that builds every part

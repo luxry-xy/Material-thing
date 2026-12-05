@@ -92,10 +92,41 @@ code{overflow-wrap:anywhere;font-size:.92em;background:var(--panel);padding:1px 
 .dl{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .dl a{font-weight:600}
 .tl td:first-child{white-space:nowrap;font-weight:700}
+.make{margin-top:26px;background:var(--pickbg);border-radius:16px;padding:18px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:center}
+.make h3{font-size:20px;margin-bottom:4px}.make p{margin:.2em 0}
+.make .big{font:800 34px Archivo,sans-serif;color:var(--pick);line-height:1}
+.make .btn{grid-column:1/-1;justify-self:start}
+.btn{display:inline-block;background:var(--pick);color:#fff;text-decoration:none;font:700 16px Inter,sans-serif;padding:12px 20px;border-radius:10px;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:var(--panel);color:var(--ink)}
+.card .pcs{align-self:flex-start;margin:0 0 6px}
+.pcs{display:inline-block;font-size:12.5px;font-weight:700;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-left:auto}
+.bwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:24px;align-items:start}
+#bView{position:relative;height:min(62vh,560px);background:radial-gradient(circle at 50% 40%,#f7f2ea,#e3d4bc);border-radius:18px;overflow:hidden;touch-action:none}
+#bView canvas{width:100%!important;height:100%!important;display:block}
+.vtools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}.vtools .hint{color:var(--mute);font-size:14px}
+.bside{background:var(--panel);border-radius:16px;padding:18px}
+.bside fieldset{border:0;padding:0;margin:0 0 16px}.bside legend{font:700 15px Archivo,sans-serif;margin-bottom:8px}
+.bside label{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:15px}
+.bside input[type=number],.bside select{width:96px;padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.bside input[type=checkbox]{width:20px;height:20px;accent-color:var(--pick)}
+.bside .row2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.bside .lbl{flex:1}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.bpreset{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:9px 13px;font:600 14px Inter,sans-serif;cursor:pointer}
+.bpreset[aria-pressed=true]{border-color:var(--pick);background:var(--pick);color:#fff}
+.bsum{display:flex;gap:24px;flex-wrap:wrap;margin:18px 0 8px}.bsum div{font-size:14px;color:var(--mute)}.bsum b{display:block;font:800 30px Archivo,sans-serif;color:var(--ink)}
+#bList .bg th{padding-top:14px;color:var(--ink);font-size:15px}#bList .bg .n{float:right;color:var(--mute);font-weight:600}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+#bNotes{margin:8px 0 0;padding-left:1.1em;color:var(--mute);font-size:14px}#bNotes .bad{color:#c0392b;font-weight:600}
+.final-dl{margin-top:26px;text-align:center;background:var(--ply);border-radius:18px;padding:26px}
+.final-dl h2{margin-bottom:12px}
+@media(max-width:900px){.bwrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <nav class="tabs" aria-label="Versions"><div class="row" role="tablist">
   <a href="#final" role="tab">Final design</a>
+  <a href="#build" role="tab">Build your own</a>
   <a href="#download" role="tab">Download</a>
   <a href="#v1" role="tab">V1 <small>Original</small></a>
   <a href="#v2" role="tab">V2 <small>Mods</small></a>
@@ -117,7 +148,7 @@ code{overflow-wrap:anywhere;font-size:.92em;background:var(--panel);padding:1px 
         <span class="chip">Box 9.75 × 4 × 5 in.</span><span class="chip">+ 2 in. drawer story</span>
         <span class="chip">1/4 in. wood</span><span class="chip">47 laser-cut parts</span>
       </div>
-      <p><a class="next" href="#download">Download the cut files →</a></p>
+      <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn" href="#build:v41">Build your own →</a><a class="btn ghost" href="#download">Download the cut files</a></p>
     </div>
     <div class="shot"><img src="renders/FINAL_V4.png" alt="Rendered final organizer: wooden box on a drawer unit, blue marker section and red pen section inside, a yellow sticky-note deck and green tray clipped to the front" width="520" height="420"></div>
   </div>
@@ -186,6 +217,62 @@ code{overflow-wrap:anywhere;font-size:.92em;background:var(--panel);padding:1px 
 </section>
 </div>
 
+<!-- ================= BUILD YOUR OWN ================= -->
+<div class="pane" id="build" role="tabpanel" hidden>
+<section class="band vhead"><div class="wrap">
+  <h1>Want to make this? Build your own.</h1>
+  <p class="lede">Pick a version, add or remove mods, and change the size of the base. Every part, including the mods, resizes with it. Drag the 3D view to turn it, then download your cut files.</p>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="presets" role="group" aria-label="Start from a version">
+    <button type="button" class="bpreset" data-p="v1">V1 Original</button>
+    <button type="button" class="bpreset" data-p="v2">V2 Notch rail</button>
+    <button type="button" class="bpreset" data-p="v3">V3 Sections + clip-ons</button>
+    <button type="button" class="bpreset" data-p="v4">V4 Drawer</button>
+    <button type="button" class="bpreset" data-p="v41" aria-pressed="true">V4.1 Final</button>
+    <button type="button" class="bpreset" data-p="max">Max storage</button>
+  </div>
+  <div class="bwrap">
+    <div>
+      <div id="bView" aria-label="3D view of your design. Drag to rotate, scroll or pinch to zoom."></div>
+      <div class="vtools"><button type="button" class="btn ghost" id="bFit">Reset view</button><span class="hint">Drag to turn · scroll or pinch to zoom · right-drag to move</span></div>
+      <div class="bsum"><div><b id="bTotal">0</b>pieces to cut</div><div><b id="bFiles">0</b>cut files</div><div><b>0</b>3D prints</div></div>
+      <p class="foot" id="bSize"></p>
+      <table><tbody id="bList"></tbody></table>
+      <ul id="bNotes"></ul>
+    </div>
+    <form class="bside" id="bForm" autocomplete="off">
+      <fieldset><legend>Base size (inches)</legend>
+        <label><span class="lbl">Length</span><input type="number" name="L" min="6" max="16" step="0.25"></label>
+        <label><span class="lbl">Width (depth)</span><input type="number" name="W" min="3" max="6" step="0.25"></label>
+        <label><span class="lbl">Height</span><input type="number" name="H" min="3.5" max="7" step="0.25"></label>
+        <label><span class="lbl">Wood thickness</span><select name="T"><option value="0.125">1/8 in. (3 mm)</option><option value="0.1875">3/16 in. (5 mm)</option><option value="0.25">1/4 in. (6 mm)</option></select></label>
+        <label><span class="lbl">Notch rail</span><input type="checkbox" name="notches"></label>
+      </fieldset>
+      <fieldset><legend>Inside</legend>
+        <label><span class="lbl">Lift-out pen sections</span><select name="sections"><option value="0">None</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+      </fieldset>
+      <fieldset><legend>Underneath</legend>
+        <label><span class="lbl">Drawer stories</span><select name="stories"><option value="0">None</option><option value="1">1</option><option value="2">2</option></select></label>
+        <label><span class="lbl">Drawer height (in.)</span><input type="number" name="HS" min="1.25" max="3" step="0.25"></label>
+      </fieldset>
+      <fieldset><legend>Clip-on mods</legend>
+        <label><span class="lbl">Sticky-note deck</span><input type="checkbox" name="sticky"></label>
+        <label><span class="lbl">Tray</span><input type="checkbox" name="tray"></label>
+        <label><span class="lbl">Tray side</span><select name="traySide"><option value="front">Front</option><option value="back">Back</option></select></label>
+      </fieldset>
+      <button type="button" class="btn ghost" id="bReset">Reset to preset</button>
+    </form>
+  </div>
+  <div class="final-dl">
+    <h2>Download your design!</h2>
+    <p style="margin:0 auto 14px">One zip with a DXF cut file (mm) for every unique part, a parts list and a preview picture.</p>
+    <button type="button" class="btn" id="bDownload">Download your design</button>
+  </div>
+  <p class="foot" style="margin-top:16px">The builder makes the V4.1 style of each part: open sections, the drawer story, and the CS1 and CT2 clip-ons. The V2 inside mods and V3 divided sections are in the Onshape document. Check your files before cutting.</p>
+</div></section>
+</div>
+
 <!-- ================= DOWNLOAD ================= -->
 <div class="pane" id="download" role="tabpanel" hidden>
 <section class="band vhead"><div class="wrap">
@@ -205,12 +292,12 @@ code{overflow-wrap:anywhere;font-size:.92em;background:var(--panel);padding:1px 
   </ul>
   <h3 style="margin-top:28px">How many of each</h3>
   <table><thead><tr><th>Group</th><th class="n">Pieces</th></tr></thead><tbody>
-    <tr><td>Drawer story (under the box)</td><td class="n">15</td></tr>
+    <tr><td>Drawer story (under the box)</td><td class="n">16</td></tr>
     <tr><td>Main box</td><td class="n">5</td></tr>
     <tr><td>Marker section</td><td class="n">8</td></tr>
     <tr><td>Pen/pencil section</td><td class="n">8</td></tr>
     <tr><td>Sticky-note clip-on (CS1)</td><td class="n">4</td></tr>
-    <tr><td>Tray clip-on (CT2)</td><td class="n">7</td></tr>
+    <tr><td>Tray clip-on (CT2)</td><td class="n">6</td></tr>
     <tr><th>Total</th><th class="n">47</th></tr>
   </tbody></table>
 </div></section>
@@ -233,6 +320,7 @@ code{overflow-wrap:anywhere;font-size:.92em;background:var(--panel);padding:1px 
     <div><h3>Kept in every version</h3><ul><li>Outside size 9.75 × 4 × 5.00 in.</li><li>1/4 in. (0.25 in.) wood</li></ul></div>
   </div>
   <p class="foot" style="margin-top:18px">The picture is B1, a model of the original box made for comparison in V2.</p>
+  <div class="make"><div><h3>Want to make this?</h3><p>Bottom, 2 long sides and 2 short sides. All wood, nothing printed.</p></div><div class="big">5<div class="foot" style="font:600 13px Inter">pieces to cut</div></div><a class="btn" href="#build:v1">Open in the builder →</a></div>
   <a class="next" href="#v2">Next: V2 →</a>
 </div></section>
 </div>
@@ -258,6 +346,7 @@ code{overflow-wrap:anywhere;font-size:.92em;background:var(--panel);padding:1px 
 <section class="band fam"><div class="wrap">
   <div class="famhead"><h2>Finished V2 layouts</h2><p>Each is the B4 base with two picked mods.</p></div>
   <div class="lay" id="lays"></div>
+  <div class="make"><div><h3>Want to make this?</h3><p>B4 base is 5 pieces. Each mod card above shows its own piece count. Layout A: 12 · B: 18 · C: 15 · D: 10. The builder makes the B4 base; the inside mods are in Onshape.</p></div><div class="big">10–18<div class="foot" style="font:600 13px Inter">pieces to cut</div></div><a class="btn" href="#build:v2">Build the base →</a></div>
   <a class="next" href="#v3">Next: V3 →</a>
 </div></section>
 </div>
@@ -286,6 +375,7 @@ code{overflow-wrap:anywhere;font-size:.92em;background:var(--panel);padding:1px 
     <figure><img src="renders/FINAL_V3.png" alt="V3 final A" width="520" height="420" loading="lazy"><figcaption><b>V3 Final</b>: B6 base, K3 grid + K2 rows, CS1 sticky deck and CT2 tray, TP2 tape stud.</figcaption></figure>
     <figure><img src="renders/FINAL_V3B.png" alt="V3 final B" width="520" height="420" loading="lazy"><figcaption><b>V3 Final B</b>: K3 + K5 stepped section, slim CS3 pocket, tray on the back, TP2 tape stud.</figcaption></figure>
   </div>
+  <div class="make"><div><h3>Want to make this?</h3><p>V3 Final: B6 base 5, K3 8, K2 6, CS1 4, CT2 6, TP2 tape stud 3. Final B is 33. The builder version uses open sections in place of K3/K2 and no tape stud.</p></div><div class="big">32<div class="foot" style="font:600 13px Inter">pieces to cut</div></div><a class="btn" href="#build:v3">Build it →</a></div>
   <a class="next" href="#v4">Next: V4 →</a>
 </div></section>
 </div>
@@ -310,6 +400,7 @@ code{overflow-wrap:anywhere;font-size:.92em;background:var(--panel);padding:1px 
     <div><h3>Why underneath?</h3><p>Pencils and markers stick up out of the box. A level on top would cover them or stop you pulling them out. Underneath, it adds a whole drawer and every pen stays reachable.</p></div>
     <div><h3>Why no 3D prints?</h3><p>Prints were allowed only when necessary. Tab-and-slot wood joints did every job, so none were needed. A drawer stop is the only part that might ever be worth printing.</p></div>
   </div>
+  <div class="make"><div><h3>Want to make this?</h3><p>Box 5 + drawer story 16 (top, bottom, 2 sides, back, 4 locator tabs, drawer front, floor, 2 sides, back, 2 dividers).</p></div><div class="big">21<div class="foot" style="font:600 13px Inter">pieces to cut</div></div><a class="btn" href="#build:v4">Build it →</a></div>
   <a class="next" href="#v41">Next: V4.1 →</a>
 </div></section>
 </div>
@@ -337,6 +428,7 @@ code{overflow-wrap:anywhere;font-size:.92em;background:var(--panel);padding:1px 
     <figure><img src="renders/K3.png" alt="K3 grid section, the V3 pick" width="520" height="420" loading="lazy"><figcaption><b>Before (V3, K3)</b>: two cross dividers made 6 cells, but each cell held fewer pens.</figcaption></figure>
     <figure><img src="download/cut_preview.svg" alt="All 29 cut outlines" width="520" height="420" loading="lazy" style="object-fit:contain"><figcaption><b>Cut-ready</b>: all 29 unique outlines. <a href="#download">Download them</a>.</figcaption></figure>
   </div>
+  <div class="make"><div><h3>Want to make this?</h3><p>Box 5 · drawer story 16 · marker section 8 · pen section 8 · sticky clip-on 4 · tray clip-on 6. All 1/4 in. wood, 0 prints.</p></div><div class="big">47<div class="foot" style="font:600 13px Inter">pieces to cut</div></div><a class="btn" href="#build:v41">Build it or change the size →</a></div>
   <a class="next" href="#changes">See every change in one list →</a>
 </div></section>
 </div>
@@ -348,12 +440,12 @@ code{overflow-wrap:anywhere;font-size:.92em;background:var(--panel);padding:1px 
   <p class="lede">Every version, what changed and why. The same list is in <a href="https://github.com/luxry-xy/material-thingy/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p>
 </div></section>
 <section class="band"><div class="wrap">
-  <table class="tl stack"><thead><tr><th>Version</th><th>Problem</th><th>What changed</th></tr></thead><tbody>
-    <tr><td><a href="#v1">V1</a></td><td>—</td><td>The original 9.75 × 4 × 5 in. box with glued dividers. Holds pens, pencils and markers only.</td></tr>
-    <tr><td><a href="#v2">V2</a></td><td>Only held pens. Nothing could be rearranged.</td><td>Notch rail base (B4) and floor slots. Seven kinds of removable mods, 5 designs each, with a pick for each kind. 4 finished layouts.</td></tr>
-    <tr><td><a href="#v3">V3</a></td><td>Pens take about 75% of the space. Whole sections should come out. Sticky notes and trays crowd the inside.</td><td>Lift-out sections K1–K5. Clip-on sticky (CS1–CS5) and tray (CT1–CT5) mods that hang outside. Tape stud TP1–TP3 with base B6. Height locked at 5.00 in.</td></tr>
-    <tr><td><a href="#v4">V4</a></td><td>Wanted more storage. The tape roller was too complicated. Print only when necessary.</td><td>2 in. drawer story underneath with locator tabs. Tape stud and B6 removed. All wood, no prints.</td></tr>
-    <tr><td><a href="#v41">V4.1</a></td><td>Cross dividers waste pen space. Card mods aren't needed. Some parts couldn't be laser-cut.</td><td>Two open sections with no gap between them. Card mods removed. Tabs and keys made into glued pieces. Cut files exported in mm.</td></tr>
+  <table class="tl stack"><thead><tr><th>Version</th><th>Problem</th><th>What changed</th><th>Pieces to cut</th></tr></thead><tbody>
+    <tr><td><a href="#v1">V1</a></td><td>—</td><td>The original 9.75 × 4 × 5 in. box with glued dividers. Holds pens, pencils and markers only.</td><td><b>5</b></td></tr>
+    <tr><td><a href="#v2">V2</a></td><td>Only held pens. Nothing could be rearranged.</td><td>Notch rail base (B4) and floor slots. Seven kinds of removable mods, 5 designs each, with a pick for each kind. 4 finished layouts.</td><td><b>10–18</b></td></tr>
+    <tr><td><a href="#v3">V3</a></td><td>Pens take about 75% of the space. Whole sections should come out. Sticky notes and trays crowd the inside.</td><td>Lift-out sections K1–K5. Clip-on sticky (CS1–CS5) and tray (CT1–CT5) mods that hang outside. Tape stud TP1–TP3 with base B6. Height locked at 5.00 in.</td><td><b>32</b></td></tr>
+    <tr><td><a href="#v4">V4</a></td><td>Wanted more storage. The tape roller was too complicated. Print only when necessary.</td><td>2 in. drawer story underneath with locator tabs. Tape stud and B6 removed. All wood, no prints.</td><td><b>21</b></td></tr>
+    <tr><td><a href="#v41">V4.1</a></td><td>Cross dividers waste pen space. Card mods aren't needed. Some parts couldn't be laser-cut.</td><td>Two open sections with no gap between them. Card mods removed. Tabs and keys made into glued pieces. Cut files exported in mm.</td><td><b>47</b></td></tr>
   </tbody></table>
 </div></section>
 </div>
@@ -438,6 +530,7 @@ F3.push({id:'b6',t:'V3 base',s:'B4 with slots for the tape stud.',why:'<b>Used i
 F3[0].d=F3[0].d.filter(r=>r[0]!=='OPEN_SECTIONS');
 F3[0].why='<b>Why K3 + K2 won in V3:</b> K3 sorts markers by colour into 6 cells and K2 keeps pencils in neat rows, and both lift out by a handle. In V4.1 they were replaced by open sections with no dividers.';
 F3[0].d=F3[0].d.map(r=>['K2','K3'].includes(r[0])?[r[0],r[1],1,...r.slice(3)]:r);
+const PCS={B1:5,B2:5,B3:5,B4:5,B5:5,B6:5,S1:3,S2:3,S3:4,S4:4,S5:5,P1:3,P2:4,P3:3,P4:4,P5:4,T1:5,T2:7,T3:7,T4:6,T5:7,D1:5,D2:5,D3:6,D4:5,D5:7,C1:3,C2:3,C3:3,C4:5,C5:5,L1:3,L2:5,L3:3,L4:4,L5:6,K1:5,K2:6,K3:8,K4:6,K5:7,CS1:4,CS2:4,CS3:4,CS4:7,CS5:6,CT1:5,CT2:6,CT3:5,CT4:8,CT5:4,TP1:1,TP2:3,TP3:4};
 const units={S2:'4',P5:'3',T3:'4',D3:'4',C4:'6',L5:'4',CS1:'4',CT2:'4',K2:'3',K3:'4'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fam=f=>`<section class="band fam" id="${f.id}"><div class="wrap">
@@ -446,6 +539,7 @@ const fam=f=>`<section class="band fam" id="${f.id}"><div class="wrap">
 return `<article class="card${best?' best':''}">
 <img src="renders/${c}.png" alt="Render of design ${c}, ${esc(n)}" loading="lazy" width="520" height="420">
 <div class="ct"><span class="code">${c}</span><h3>${esc(n)}</h3>${un?`<span class="units">${un} units</span>`:''}</div>
+${PCS[c]?`<span class="pcs">${PCS[c]} pieces to cut</span>`:''}
 ${best?'<span class="tag">Pick</span>':''}
 <p>${esc(desc)}</p><p class="pc"><b>+</b> ${esc(pro)}</p><p class="pc"><b>−</b> ${esc(con)}</p></article>`}).join('')}</div>
 <div class="why">${f.why}</div></div></section>`;
@@ -458,15 +552,18 @@ document.getElementById('lays').innerHTML=L.map(([c,n,d])=>`<figure><img src="re
 const tabs=[...document.querySelectorAll('.tabs a')];
 const panes=[...document.querySelectorAll('.pane')];
 function show(){
-  let id=(location.hash||'#final').slice(1);
+  let [id,arg]=(location.hash||'#final').slice(1).split(':');
   if(!panes.some(p=>p.id===id)){const el=document.getElementById(id);const host=el&&el.closest('.pane');id=host?host.id:'final';}
   panes.forEach(p=>p.hidden=p.id!==id);
   tabs.forEach(a=>a.setAttribute('aria-selected',a.getAttribute('href')==='#'+id));
-  const t=document.getElementById(location.hash.slice(1));
-  if(t&&!t.classList.contains('pane'))t.scrollIntoView();else window.scrollTo(0,0);
+  const t=document.getElementById(location.hash.slice(1).split(':')[0]);
+  if(t&&!t.classList.contains('pane'))t.scrollIntoView();else setTimeout(()=>window.scrollTo(0,0));
+  if(id==='build'){if(window.__builderReady)dispatchEvent(new CustomEvent('builder-show',{detail:arg||null}));else window.__builderPending=arg||null;}
 }
 addEventListener('hashchange',show);show();
 }
 </script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="builder/app.js"></script>
 </body>
 </html>

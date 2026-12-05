@@ -6,9 +6,41 @@ These stayed the same in every version:
 - Outside size: 9.75 × 4 × 5.00 in.
 - Material: 1/4 in. (6.35 mm) wood.
 
+## Pieces to cut
+
+Every piece is cut from wood. Nothing is 3D printed in any version.
+
+| Version | Pieces | Breakdown |
+|---|---|---|
+| V1 | 5 | Box: bottom, 2 long sides, 2 short sides |
+| V2 | 10–18 | B4 base 5, plus 2 mods (Layout A 12, B 18, C 15, D 10) |
+| V3 | 32 | B6 base 5, K3 8, K2 6, CS1 4, CT2 6, TP2 3 (Final B: 33) |
+| V4 | 21 | Box 5, drawer story 16 |
+| V4.1 | 47 | Box 5, drawer story 16, marker section 8, pen section 8, sticky clip-on 4, tray clip-on 6 |
+
+**Each mod on its own:**
+
+| Kind | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Base (B) | 5 | 5 | 5 | 5 | 5 (B6: 5) |
+| Sticky notes (S) | 3 | 3 | 4 | 4 | 5 |
+| Pens (P) | 3 | 4 | 3 | 4 | 4 |
+| Trays (T) | 5 | 7 | 7 | 6 | 7 |
+| Phone (D) | 5 | 5 | 6 | 5 | 7 |
+| Index cards (C) | 3 | 3 | 3 | 5 | 5 |
+| Tools (L) | 3 | 5 | 3 | 4 | 6 |
+| Lift-out sections (K) | 5 | 6 | 8 | 6 | 7 |
+| Sticky clip-ons (CS) | 4 | 4 | 4 | 7 | 6 |
+| Tray clip-ons (CT) | 5 | 6 | 5 | 8 | 4 |
+| Tape stud (TP) | 1 | 3 | 4 | | |
+
+Example: CT2 is 6 pieces. Want a custom size? The [builder](https://luxry-xy.github.io/material-thingy/#build) counts the pieces for you.
+
 ---
 
 ## V4.1: Open sections (final)
+
+**Pieces to cut: 47**
 
 **Problems**
 - Cross dividers inside the pen sections took space away from the pens and pencils, and there are a lot of them.
@@ -32,6 +64,8 @@ These stayed the same in every version:
 
 ## V4: Drawer story
 
+**Pieces to cut: 21**
+
 **Problems**
 - The organizer needed to hold more.
 - The tape roller made everything more complicated.
@@ -51,6 +85,8 @@ These stayed the same in every version:
 
 ## V3: Lift-out sections and clip-ons
 
+**Pieces to cut: 32**
+
 **Problems**
 - Pens and markers take about 75% of the space.
 - You couldn't pull a whole section out, like the markers.
@@ -69,6 +105,8 @@ These stayed the same in every version:
 
 ## V2: Notch rail and mods
 
+**Pieces to cut: 10–18, depending on the layout**
+
 **Problems**
 - The box only held pens, pencils and markers.
 - The dividers were glued in, so nothing could be rearranged.
@@ -86,6 +124,8 @@ These stayed the same in every version:
 - One Onshape FeatureScript ([`cad/organizer_v2.fs`](cad/organizer_v2.fs)) that builds every design from a code.
 
 ## V1: Original
+
+**Pieces to cut: 5**
 
 - A 9.75 × 4 × 5 in. box with butt joints and glued-in dividers.
 - It held pens, pencils and markers only.
