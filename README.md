@@ -6,7 +6,8 @@ A wooden desk organizer, 9.75 × 4 × 5 in., cut from 1/4 in. wood. It has lift-
 
 ## Download
 
-- **[Everything in one zip](download/Material_Thingy_V4_cut_files_mm.zip)**: laser-cut files, parts list and 3D model
+- **[LightBurn files](download/Material_Thingy_V4_LightBurn.zip)**: open `sheet_1.lbrn2` and cut. All pieces are already laid out on 12 × 24 in. sheets.
+- [Everything in one zip](download/Material_Thingy_V4_cut_files_mm.zip): LightBurn files, laser-cut DXFs, parts list and 3D model
 - [Cut list](download/CUT_LIST.md): what to cut and how many
 - [Parts list spreadsheet](download/parts_list.csv)
 - [Laser-cut files (DXF, mm)](download/dxf_mm)
@@ -32,7 +33,7 @@ Every piece is wood. **Nothing is 3D printed in any version.** Piece counts for 
 
 - Pick a version, add or remove mods, and change the length, width, height and wood thickness.
 - The mods resize with the base, and a 3D view shows the design as you go.
-- **Download your design** gives you a zip of DXF cut files (mm) and a parts list.
+- **Download your design** gives you a zip with LightBurn files laid out on your sheet size, DXF cut files (mm) and a parts list.
 
 ## More
 
@@ -40,3 +41,4 @@ Every piece is wood. **Nothing is 3D printed in any version.** Piece counts for 
 - [Builder source](builder/): `model.js` makes every part from the box size, and `app.js` runs the 3D view and the download
 - [Design story](docs/design-story.md): the problems and how each one was solved
 - [CAD generator](cad/organizer_v2.fs): Onshape FeatureScript that builds every part
+- [LightBurn maker](tools/make_lightburn.py): rebuilds `download/lightburn/` from the Onshape outlines (`python3 tools/make_lightburn.py 12x20` for another sheet size)

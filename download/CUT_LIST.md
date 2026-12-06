@@ -14,6 +14,18 @@ All units are **millimetres**.
 
 Each DXF file name ends in the quantity, e.g. `06_Locator_tab_x4.dxf` means cut **4** of that file.
 
+## Cutting in LightBurn
+
+The `lightburn/` folder has all 47 pieces already laid out on **3 sheets of 12 × 24 in.**
+
+1. Open `lightburn/sheet_1.lbrn2` in LightBurn.
+2. Set power and speed on the two layers:
+   - **Inner cuts (cut first)**: slots and holes.
+   - **Outlines (cut last)**: the outside of each piece.
+3. Frame, then cut. Repeat for sheets 2 and 3.
+
+`lightburn/svg/` has the same sheets as SVG files (File → Import, true size). For another sheet size, use the builder on the website, or run `python3 tools/make_lightburn.py 12x20` in the repo.
+
 ## What to cut
 
 | # | File | Qty | Part | Size (mm) |

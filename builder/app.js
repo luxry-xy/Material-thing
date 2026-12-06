@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { DEFAULTS, PRESETS, build, validate, groupParts, toDXF } from './model.js';
+import { SHEETS, nest, toLbrn2, toSVG, LIGHTBURN_README } from './lightburn.js';
 
 const COLORS = {
   'Main box': 0xc9a36a, 'Drawer story': 0xb48a52, 'Drawer story 1': 0xb48a52, 'Drawer story 2': 0xa07a46,
@@ -107,6 +108,10 @@ function update(refit) {
   const total = model.parts.length;
   $('#bTotal').textContent = total;
   $('#bFiles').textContent = groups.length;
+  const sh = SHEETS[$('#bSheet').value] || SHEETS['12x24'];
+  const packed = nest(laserItems(model), sh.w, sh.h);
+  $('#bSheets').textContent = packed.sheets.length;
+  $('#bSheetNote').textContent = packed.tooBig.length ? `Too big for a ${sh.label} sheet: ${[...new Set(packed.tooBig)].join(', ')}. Pick a bigger sheet.` : `${packed.sheets.length} sheet${packed.sheets.length === 1 ? '' : 's'} of ${sh.label}`;
   $('#bSize').textContent = `${fmt(state.L)} × ${fmt(state.W)} × ${fmt(state.H)} in.` + (model.parts.some(p => p.group.startsWith('Drawer story')) ? ` + ${fmt(state.HS * Math.max(1, state.stories))} in. of drawers` : '');
   $('#bList').innerHTML = Object.entries(byGroup).map(([g, gs]) => `
     <tr class="bg"><th colspan="3"><span class="sw" style="background:#${(COLORS[g] ?? 0xc9a36a).toString(16).padStart(6, '0')}"></span>${g}<span class="n">${gs.reduce((s, x) => s + x.qty, 0)} pieces</span></th></tr>
@@ -116,6 +121,12 @@ function update(refit) {
   draw(model, refit);
 }
 const fmt = v => (+v).toFixed(2).replace(/\.?0+$/, '');
+
+// every piece, in mm, ready for nesting
+function laserItems(model) {
+  const mm = l => l.map(([u, v]) => [u * 25.4, v * 25.4]);
+  return model.parts.map(p => ({ name: `${p.group} - ${p.name}`, loops: [mm(p.outline), ...p.holes.map(mm)] }));
+}
 
 // ---------- download ----------
 async function download() {
@@ -147,12 +158,22 @@ async function download() {
       `Pieces to cut: ${current.parts.length} (all wood, nothing is 3D printed)`,
       `Unique files: ${groups.length}. Each DXF name ends with how many to cut, e.g. _x2 = cut 2.`,
       '',
+      'LightBurn: open lightburn/sheet_1.lbrn2. Every piece is already laid out on the sheet.',
       'All DXF files are in millimetres, on layer CUT.',
       'Slots are drawn at exactly the board thickness. Measure your wood first: if it is thinner, glue the joints or ask for a kerf offset.',
       'Locator tabs and floor keys are small pieces you glue into their slots.',
       '',
       'Made with the builder at https://luxry-xy.github.io/material-thingy/#build',
     ].join('\r\n'));
+    // LightBurn: pieces packed onto sheets, one project per sheet
+    const sh = SHEETS[$('#bSheet').value] || SHEETS['12x24'];
+    const packed = nest(laserItems(current), sh.w, sh.h);
+    if (packed.tooBig.length) alert(`These pieces are too big for a ${sh.label} sheet and were left out of the LightBurn files: ${[...new Set(packed.tooBig)].join(', ')}. The DXF files still have them.`);
+    packed.sheets.forEach((sheet, i) => {
+      zip.file(`lightburn/sheet_${i + 1}.lbrn2`, toLbrn2(sheet, sh.w, sh.h));
+      zip.file(`lightburn/svg/sheet_${i + 1}.svg`, toSVG(sheet, sh.w, sh.h, `Material Thingy - sheet ${i + 1} of ${packed.sheets.length}`));
+    });
+    zip.file('lightburn/HOW_TO_CUT.txt', LIGHTBURN_README(packed.sheets.length, sh.label, `${fmt(current.params.T)} in. (${(current.params.T * 25.4).toFixed(2)} mm)`));
     const shot = renderer?.domElement.toDataURL('image/png');
     if (shot) zip.file('preview.png', shot.split(',')[1], { base64: true });
     const blob = await zip.generateAsync({ type: 'blob' });
@@ -173,6 +194,7 @@ document.querySelectorAll('.bpreset').forEach(b => b.addEventListener('click', (
 $('#bReset').addEventListener('click', () => { const pr = state.preset || 'v41'; Object.assign(state, DEFAULTS, PRESETS[pr]); writeForm(); update(true); });
 $('#bFit').addEventListener('click', () => draw(current, true));
 $('#bDownload').addEventListener('click', download);
+$('#bSheet').addEventListener('change', () => update(false));
 
 function onShow(preset) {
   init3D();

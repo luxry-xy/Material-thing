@@ -236,7 +236,7 @@ code{overflow-wrap:anywhere;font-size:.92em;background:var(--panel);padding:1px 
     <div>
       <div id="bView" aria-label="3D view of your design. Drag to rotate, scroll or pinch to zoom."></div>
       <div class="vtools"><button type="button" class="btn ghost" id="bFit">Reset view</button><span class="hint">Drag to turn · scroll or pinch to zoom · right-drag to move</span></div>
-      <div class="bsum"><div><b id="bTotal">0</b>pieces to cut</div><div><b id="bFiles">0</b>cut files</div><div><b>0</b>3D prints</div></div>
+      <div class="bsum"><div><b id="bTotal">0</b>pieces to cut</div><div><b id="bFiles">0</b>cut files</div><div><b id="bSheets">0</b>laser sheets</div><div><b>0</b>3D prints</div></div>
       <p class="foot" id="bSize"></p>
       <table><tbody id="bList"></tbody></table>
       <ul id="bNotes"></ul>
@@ -266,8 +266,12 @@ code{overflow-wrap:anywhere;font-size:.92em;background:var(--panel);padding:1px 
   </div>
   <div class="final-dl">
     <h2>Download your design!</h2>
-    <p style="margin:0 auto 14px">One zip with a DXF cut file (mm) for every unique part, a parts list and a preview picture.</p>
+    <p style="margin:0 auto 14px">One zip with <b>LightBurn files ready to cut</b>: every piece is already laid out on your sheet size. It also has a DXF (mm) for every unique part, a parts list and a preview picture.</p>
+    <p style="margin:0 auto 16px"><label>Laser sheet size <select id="bSheet" style="padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit">
+      <option value="12x24">12 × 24 in. (305 × 610 mm)</option><option value="12x20">12 × 20 in. (305 × 508 mm)</option><option value="12x12">12 × 12 in. (305 × 305 mm)</option><option value="18x24">18 × 24 in. (457 × 610 mm)</option><option value="400x400">400 × 400 mm</option><option value="600x400">600 × 400 mm</option>
+    </select></label><br><span class="foot" id="bSheetNote"></span></p>
     <button type="button" class="btn" id="bDownload">Download your design</button>
+    <p class="foot" style="margin:14px auto 0">In LightBurn: open <code>lightburn/sheet_1.lbrn2</code>, set power and speed on the two layers, and cut. <a href="#lightburn">How it works</a></p>
   </div>
   <p class="foot" style="margin-top:16px">The builder makes the V4.1 style of each part: open sections, the drawer story, and the CS1 and CT2 clip-ons. The V2 inside mods and V3 divided sections are in the Onshape document. Check your files before cutting.</p>
 </div></section>
@@ -277,11 +281,12 @@ code{overflow-wrap:anywhere;font-size:.92em;background:var(--panel);padding:1px 
 <div class="pane" id="download" role="tabpanel" hidden>
 <section class="band vhead"><div class="wrap">
   <h1>Download</h1>
-  <p class="lede">47 pieces, all 1/4 in. (6.35 mm) wood, nothing to 3D print. All files are in millimetres.</p>
+  <p class="lede">47 pieces, all 1/4 in. (6.35 mm) wood, nothing to 3D print. All files are in millimetres, and the LightBurn files open ready to cut.</p>
 </div></section>
 <section class="band"><div class="wrap">
   <ul class="dl">
-    <li><a href="download/Material_Thingy_V4_cut_files_mm.zip">Everything (zip)</a>: laser-cut files, parts list, cut preview and 3D model</li>
+    <li><a href="download/Material_Thingy_V4_LightBurn.zip"><b>LightBurn files (zip)</b></a>: open and cut. All 47 pieces already laid out on 3 sheets of 12 × 24 in. <a href="#lightburn">How it works ↓</a></li>
+    <li><a href="download/Material_Thingy_V4_cut_files_mm.zip">Everything (zip)</a>: LightBurn files, laser-cut DXFs, parts list, cut preview and 3D model</li>
     <li><a href="download/parts_list.csv">Parts list (CSV)</a>: every part, how many to cut, size in mm and inches</li>
     <li><a href="https://github.com/luxry-xy/material-thingy/blob/main/download/CUT_LIST.md">Cut list</a>: the same list grouped by section, with notes before you cut</li>
     <li><a href="https://github.com/luxry-xy/material-thingy/tree/main/download/dxf_mm">Laser-cut files (29 DXF, mm)</a>: each file name ends with how many to cut, e.g. <code>06_Locator_tab_x4.dxf</code></li>
@@ -290,6 +295,23 @@ code{overflow-wrap:anywhere;font-size:.92em;background:var(--panel);padding:1px 
     <li><a href="cad/organizer_v2.fs">Onshape FeatureScript</a>: builds every version and mod</li>
     <li><a href="https://github.com/luxry-xy/material-thingy">Source on GitHub</a> · <a href="https://github.com/luxry-xy/material-thingy/blob/main/CHANGELOG.md">Changelog</a> · <a href="https://github.com/luxry-xy/material-thingy/blob/main/docs/design-story.md">Design story</a></li>
   </ul>
+  <section id="lightburn" style="margin-top:34px">
+    <h2>Cut it in LightBurn</h2>
+    <p>The LightBurn files are LightBurn projects (<code>.lbrn2</code>). Open one and every piece is already on the sheet at true size, in millimetres. There's nothing to import, scale or arrange.</p>
+    <ol>
+      <li><b>Download</b> the <a href="download/Material_Thingy_V4_LightBurn.zip">LightBurn zip</a> and unzip it.</li>
+      <li><b>Open</b> <code>sheet_1.lbrn2</code> in LightBurn (double-click it, or File → Open).</li>
+      <li><b>Set power and speed</b> for your laser and wood on the two layers. Both are full cuts:
+        <ul><li><b>Inner cuts (cut first)</b>: the slots and holes, cut first so pieces don't shift.</li><li><b>Outlines (cut last)</b>: the outside of each piece.</li></ul></li>
+      <li><b>Frame, then cut.</b> Do the same for sheets 2 and 3.</li>
+    </ol>
+    <p>Need a different sheet size, or a custom design? The <a href="#build">builder</a> makes LightBurn files for 6 sheet sizes. The zip also has an <code>svg</code> folder with the same sheets, for File → Import.</p>
+    <div class="lay" style="margin-top:16px">
+      <figure><img src="download/lightburn/svg/sheet_1.svg" alt="LightBurn sheet 1 layout" loading="lazy" style="background:#fff;aspect-ratio:1/2;object-fit:contain"><figcaption><b>Sheet 1</b> of 3 · 12 × 24 in.</figcaption></figure>
+      <figure><img src="download/lightburn/svg/sheet_2.svg" alt="LightBurn sheet 2 layout" loading="lazy" style="background:#fff;aspect-ratio:1/2;object-fit:contain"><figcaption><b>Sheet 2</b> of 3. Blue lines are inner cuts.</figcaption></figure>
+      <figure><img src="download/lightburn/svg/sheet_3.svg" alt="LightBurn sheet 3 layout" loading="lazy" style="background:#fff;aspect-ratio:1/2;object-fit:contain"><figcaption><b>Sheet 3</b> of 3</figcaption></figure>
+    </div>
+  </section>
   <h3 style="margin-top:28px">How many of each</h3>
   <table><thead><tr><th>Group</th><th class="n">Pieces</th></tr></thead><tbody>
     <tr><td>Drawer story (under the box)</td><td class="n">16</td></tr>
